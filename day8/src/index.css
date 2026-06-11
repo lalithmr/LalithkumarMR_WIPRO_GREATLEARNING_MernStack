@@ -1,0 +1,13 @@
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background-color: #e3f2fd;
+}
+
+code {
+  font-family: monospace;
+}
+
+.card {
+  margin-bottom: 10px;
+}
