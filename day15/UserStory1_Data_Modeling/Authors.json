@@ -1,0 +1,26 @@
+[
+  {
+    "_id": {
+      "$oid": "1"
+    },
+    "name": "J.R.R. Tolkien",
+    "nationality": "British",
+    "birthYear": 1892
+  },
+  {
+    "_id": {
+      "$oid": "2"
+    },
+    "name": "Isaac Asimov",
+    "nationality": "Russian-American",
+    "birthYear": 1920
+  },
+  {
+    "_id": {
+      "$oid": "3"
+    },
+    "name": "Andy Weir",
+    "nationality": "American",
+    "birthYear": 1972
+  }
+]

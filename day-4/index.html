@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+  <meta charset="UTF-8">
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Student Management</title>
+
+  <link rel="stylesheet" href="styles.css">
+
+</head>
+
+
+<body>
+  <div class="app-container">
+    <div class="app-header">
+      <h1>Student Management</h1>
+    </div>
+
+    <div id="home-section">
+      <div class="auth-grid">
+        <div class="card">
+          <h2>Login</h2>
+          <form id="login-form">
+            <div class="input-group">
+              <label>Username</label>
+              <input id="login-username" type="text" required>
+            </div>
+            <div class="input-group">
+              <label>Password</label>
+              <input id="login-password" type="password" required>
+            </div>
+            <button type="submit" class="btn primary-btn">Login</button>
+          </form>
+          <div id="login-message" class="message error-message"></div>
+        </div>
+
+        <div class="card">
+          <h2>Register</h2>
+          <form id="register-form">
+            <div class="input-group">
+              <label>Name</label>
+              <input id="register-name" type="text" required>
+            </div>
+            <div class="input-group">
+              <label>Username</label>
+              <input id="register-username" type="text" required>
+            </div>
+            <div class="input-group">
+              <label>Password</label>
+              <input id="register-password" type="password" required>
+            </div>
+            <button type="submit" class="btn secondary-btn">Register</button>
+          </form>
+          <div id="register-message" class="message"></div>
+        </div>
+      </div>
+    </div>
+
+    <div id="welcome-section" class="hidden">
+      <div class="card">
+        <h2 id="welcome-title">Welcome!</h2>
+        <button id="monthly-chart-btn" class="btn primary-btn">View Monthly Chart</button>
+        <button id="logout-btn" class="btn outline-btn">Logout</button>
+      </div>
+    </div>
+
+    <div id="activity-section" class="hidden">
+      <div class="card">
+        <div class="activity-header">
+          <h2>Monthly Activities</h2>
+          <button id="back-btn" class="btn icon-btn">Back</button>
+        </div>
+        <div class="input-group">
+          <label>Select Subject</label>
+          <select id="subject-filter">
+            <option value="All">All Subjects</option>
+          </select>
+        </div>
+        <div id="activity-list"></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+
+</html>

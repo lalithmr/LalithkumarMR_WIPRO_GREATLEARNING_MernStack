@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>SkillSphere Chat</title>
+    <script src="/socket.io/socket.io.js"></script>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+            background: #f9f9f9;
+        }
+
+        h1 {
+            color: #333;
+        }
+
+        #messages {
+            list-style-type: none;
+            padding: 0;
+            margin: 0;
+            max-height: 300px;
+            overflow-y: auto;
+            border: 1px solid #ccc;
+            background: #fff;
+        }
+
+        #messages li {
+            padding: 8px;
+            border-bottom: 1px solid #eee;
+        }
+
+        #chatForm {
+            margin-top: 10px;
+            display: flex;
+        }
+
+        #chatForm input {
+            flex: 1;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+        }
+
+        #chatForm button {
+            padding: 10px 15px;
+            margin-left: 5px;
+            border: none;
+            background: #007bff;
+            color: #fff;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+
+        #chatForm button:hover {
+            background: #0056b3;
+        }
+
+        #uploadForm {
+            margin-top: 20px;
+            background: #fff;
+            padding: 15px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            max-width: 400px;
+        }
+
+        #uploadForm button {
+            padding: 8px 12px;
+            background-color: #28a745;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+
+        #uploadForm button:hover {
+            background-color: #218838;
+        }
+
+        .nav-links {
+            margin-bottom: 15px;
+        }
+
+        .nav-links a {
+            margin-right: 15px;
+            color: #007bff;
+            text-decoration: none;
+        }
+
+        .nav-links a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+
+<body>
+    <h1>Real-Time Chat</h1>
+
+    <div class="nav-links">
+        <a href="/">Home</a>
+        <% if (user) { %>
+            <a href="/logout">Logout</a>
+        <% } else { %>
+            <a href="/login">Login</a>
+        <% } %>
+    </div>
+
+    <% if (user) { %>
+        <p>Logged in as: <strong><%= user.name %></strong> (<%= user.role %>)</p>
+    <% } else { %>
+        <p>You are not logged in. You are chatting as <strong>Guest</strong>. <a href="/login">Login here</a></p>
+    <% } %>
+
+    <!-- Chat Window -->
+    <ul id="messages"></ul>
+
+    <!-- Chat Form -->
+    <form id="chatForm">
+        <input id="m" autocomplete="off" placeholder="Type your message..." required />
+        <button type="submit">Send</button>
+    </form>
+
+    <h2>Course Materials (Downloads)</h2>
+    <% if (typeof files !== 'undefined' && files && files.length > 0) { %>
+        <ul id="downloadsList">
+            <% files.forEach(function(file) { %>
+                <li><a href="/materials/<%= file %>" download><%= file %></a></li>
+            <% }); %>
+        </ul>
+    <% } else { %>
+        <p>No materials uploaded yet.</p>
+    <% } %>
+
+    <!-- File Upload Form (only for instructors/admins) -->
+    <% if (user && user.role === 'admin') { %>
+        <h2>Upload Course Materials (PDF)</h2>
+        <form id="uploadForm" action="/upload" method="POST" enctype="multipart/form-data" target="uploadTarget">
+            <input type="file" name="file" accept="application/pdf" required />
+            <button type="submit">Upload</button>
+        </form>
+        <iframe name="uploadTarget" id="uploadTarget" style="display:none;"></iframe>
+    <% } %>
+
+    <script>
+        const socket = io();
+        const userName = "<%= user ? user.name : 'Guest' %>";
+
+        const form = document.getElementById('chatForm');
+        const input = document.getElementById('m');
+        const messages = document.getElementById('messages');
+
+        form.addEventListener('submit', function (e) {
+            e.preventDefault();
+            const text = input.value.trim();
+            if (text) {
+                // Attach name before sending
+                socket.emit('chat message', `${userName}: ${text}`);
+                input.value = '';
+            }
+        });
+
+        socket.on('chat message', function (msg) {
+            const li = document.createElement('li');
+            li.textContent = msg;
+            messages.appendChild(li);
+            messages.scrollTop = messages.scrollHeight;
+        });
+
+        // Handle file upload response without leaving page
+        const uploadTarget = document.getElementById('uploadTarget');
+        if (uploadTarget) {
+            uploadTarget.addEventListener('load', function () {
+                try {
+                    const doc = uploadTarget.contentDocument || uploadTarget.contentWindow.document;
+                    const responseText = doc.body.innerText;
+                    if (responseText) {
+                        alert(responseText);
+                        // Reload the page to refresh the downloads list
+                        window.location.reload();
+                    }
+                } catch (err) {
+                    console.error(err);
+                }
+            });
+        }
+    </script>
+</body>
+
+</html>

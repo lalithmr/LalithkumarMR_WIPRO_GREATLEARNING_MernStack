@@ -1,0 +1,32 @@
+[
+  {
+    "_id": {
+      "$oid": "1"
+    },
+    "name": "Lalith",
+    "email": "lalith@gmail.com",
+    "joinDate": {
+      "$date": "2025-01-15T00:00:00Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "2"
+    },
+    "name": "Jeeva",
+    "email": "jeeva@gmail.com",
+    "joinDate": {
+      "$date": "2026-02-10T00:00:00Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "3"
+    },
+    "name": "Ashwin",
+    "email": "ashwin@gmail.com",
+    "joinDate": {
+      "$date": "2026-04-01T00:00:00Z"
+    }
+  }
+]

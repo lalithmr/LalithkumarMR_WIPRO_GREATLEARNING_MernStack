@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Day 6 Assignment</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="container">
+    <h1>Contact Manager</h1>
+
+    <div class="box">
+      <h2>Add Contact</h2>
+      <form id="add-form">
+        <input id="add-id" type="number" placeholder="Id" required>
+        <input id="add-name" type="text" placeholder="Name" required>
+        <input id="add-email" type="email" placeholder="Email" required>
+        <input id="add-phone" type="text" placeholder="Phone" required>
+        <button type="submit">Add Contact</button>
+      </form>
+    </div>
+
+    <div class="box">
+      <h2>Modify Contact</h2>
+      <form id="modify-form">
+        <input id="modify-id" type="number" placeholder="Id" required>
+        <input id="modify-name" type="text" placeholder="New Name">
+        <input id="modify-email" type="email" placeholder="New Email">
+        <input id="modify-phone" type="text" placeholder="New Phone">
+        <button type="submit">Modify Contact</button>
+      </form>
+    </div>
+
+    <div class="box">
+      <h2>Delete Contact</h2>
+      <form id="delete-form">
+        <input id="delete-id" type="number" placeholder="Id" required>
+        <button type="submit">Delete Contact</button>
+      </form>
+    </div>
+
+    <div class="box">
+      <h2>Messages</h2>
+      <p id="message"></p>
+      <button id="view-btn" type="button">View Contacts</button>
+      <button id="test-btn" type="button">Run Simple Test</button>
+    </div>
+
+    <div class="box">
+      <h2>Contact List</h2>
+      <div id="contact-list"></div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

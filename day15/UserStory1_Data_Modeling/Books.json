@@ -1,0 +1,97 @@
+[
+  {
+    "_id": {
+      "$oid": "1"
+    },
+    "title": "The Hobbit",
+    "genre": "Fantasy",
+    "publicationYear": 1937,
+    "authorId": {
+      "$oid": "1"
+    },
+    "ratings": [
+      {
+        "user": "john",
+        "score": 5,
+        "comment": "Amazing book!"
+      },
+      {
+        "user": "jane",
+        "score": 4,
+        "comment": "Good start to the series."
+      }
+    ]
+  },
+  {
+    "_id": {
+      "$oid": "2"
+    },
+    "title": "Foundation",
+    "genre": "Science Fiction",
+    "publicationYear": 1951,
+    "authorId": {
+      "$oid": "2"
+    },
+    "ratings": [
+      {
+        "user": "bob",
+        "score": 4,
+        "comment": "A bit dry but very cool ideas."
+      }
+    ]
+  },
+  {
+    "_id": {
+      "$oid": "3"
+    },
+    "title": "Project Hail Mary",
+    "genre": "Science Fiction",
+    "publicationYear": 2021,
+    "authorId": {
+      "$oid": "3"
+    },
+    "ratings": [
+      {
+        "user": "john",
+        "score": 5,
+        "comment": "Best sci-fi I have read recently."
+      }
+    ]
+  },
+  {
+    "_id": {
+      "$oid": "4"
+    },
+    "title": "Artemis",
+    "genre": "Science Fiction",
+    "publicationYear": 2017,
+    "authorId": {
+      "$oid": "3"
+    },
+    "ratings": [
+      {
+        "user": "jane",
+        "score": 3,
+        "comment": "Okay, but not as good as The Martian."
+      }
+    ]
+  },
+  {
+    "_id": {
+      "$oid": "5"
+    },
+    "title": "The Fellowship of the Ring",
+    "genre": "Fantasy",
+    "publicationYear": 1954,
+    "authorId": {
+      "$oid": "1"
+    },
+    "ratings": [
+      {
+        "user": "bob",
+        "score": 5,
+        "comment": "A classic."
+      }
+    ]
+  }
+]

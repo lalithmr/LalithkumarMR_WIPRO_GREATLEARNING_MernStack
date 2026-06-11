@@ -1,0 +1,87 @@
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  padding: 20px;
+  transition: background-color 0.3s, color 0.3s;
+}
+
+body.light {
+  background-color: #f9f9f9;
+  color: #333;
+}
+
+body.dark {
+  background-color: #222;
+  color: #eee;
+}
+
+.container {
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.header {
+  text-align: center;
+  margin-bottom: 20px;
+  border-bottom: 2px solid #ccc;
+  padding-bottom: 10px;
+}
+
+.section {
+  border: 1px solid #ccc;
+  padding: 15px;
+  margin-bottom: 20px;
+  border-radius: 4px;
+}
+
+body.light .section {
+  background-color: #fff;
+}
+
+body.dark .section {
+  background-color: #333;
+  border-color: #444;
+}
+
+.btn {
+  padding: 8px 12px;
+  cursor: pointer;
+  border: 1px solid #0056b3;
+  background-color: #007bff;
+  color: white;
+  border-radius: 3px;
+  font-size: 14px;
+  margin-right: 5px;
+}
+
+.btn:disabled {
+  background-color: #999;
+  border-color: #666;
+  cursor: not-allowed;
+}
+
+.offline-banner {
+  background-color: #ffcccc;
+  color: #cc0000;
+  padding: 10px;
+  text-align: center;
+  border: 1px solid #ff9999;
+  margin-bottom: 20px;
+  font-weight: bold;
+}
+
+.product-item {
+  border: 1px solid #ccc;
+  padding: 10px;
+  margin-bottom: 10px;
+}
+
+body.dark .product-item {
+  border-color: #555;
+}
+
+.tracker-display {
+  font-size: 24px;
+  font-weight: bold;
+  margin: 10px 0;
+}

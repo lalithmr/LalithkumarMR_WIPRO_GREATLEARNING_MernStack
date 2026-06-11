@@ -1,0 +1,1 @@
+Chained Promises working without callback nesting.

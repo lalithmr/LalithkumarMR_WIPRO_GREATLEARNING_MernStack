@@ -1,0 +1,18 @@
+{
+  "name": "day-6",
+  "version": "1.0.0",
+  "description": "Build a basic Contact Manager application using TypeScript with the following features:",
+  "main": "app.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "@types/node": "^25.9.1",
+    "ts-node": "^10.9.2",
+    "typescript": "^6.0.3"
+  }
+}
