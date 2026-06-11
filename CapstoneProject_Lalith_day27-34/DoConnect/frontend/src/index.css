@@ -1,0 +1,139 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+:root {
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  font-family: var(--font-sans);
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+
+  /* Premium Light Theme Variables */
+  --bg-color: #f4f7fb;
+  --bg-paper: #ffffff;
+  --surface: #ffffff;
+  --surface-soft: #f1f5f9;
+  --surface-border: #e2e8f0;
+  
+  --text: #0f172a;
+  --text-color: #0f172a;
+  --text-soft: #475569;
+  --text-muted: #64748b;
+  
+  --primary: #3b82f6;
+  --primary-dark: #2563eb;
+  --primary-light: #eff6ff;
+  
+  --success: #10b981;
+  --success-bg: #ecfdf5;
+  --danger: #ef4444;
+  --danger-bg: #fef2f2;
+  --warning: #f59e0b;
+  --warning-bg: #fffbeb;
+
+  --border-color: #e2e8f0;
+  --scrollbar-bg: #f1f5f9;
+  --scrollbar-thumb: #cbd5e1;
+  
+  --shadow-sm: 0 1px 2px rgba(0,0,0,0.05);
+  --shadow-md: 0 4px 6px -1px rgba(0,0,0,0.1), 0 2px 4px -1px rgba(0,0,0,0.06);
+  --shadow-lg: 0 10px 15px -3px rgba(0,0,0,0.1), 0 4px 6px -2px rgba(0,0,0,0.05);
+  --shadow-glow: 0 0 20px rgba(59, 130, 246, 0.15);
+
+  /* Admin Glassmorphism Variables */
+  --stat-bg-from: rgba(255, 255, 255, 0.9);
+  --stat-bg-to: rgba(255, 255, 255, 0.4);
+  --stat-border: rgba(255, 255, 255, 0.5);
+  --stat-warn-from: rgba(255, 243, 205, 0.9);
+  --stat-warn-to: rgba(255, 235, 153, 0.6);
+  --stat-warn-border: rgba(255, 193, 7, 0.4);
+  
+  /* Chips Light */
+  --chip-appr-bg: #ecfdf5; --chip-appr-c: #059669; --chip-appr-bc: #a7f3d0;
+  --chip-pend-bg: #fffbeb; --chip-pend-c: #d97706; --chip-pend-bc: #fde68a;
+  --chip-res-bg: #f1f5f9;  --chip-res-c: #475569;  --chip-res-bc: #cbd5e1;
+  --chip-act-bg: #eff6ff;  --chip-act-c: #2563eb;  --chip-act-bc: #bfdbfe;
+}
+
+[data-theme='dark'] {
+  /* Premium Dark Theme Variables */
+  --bg-color: #0b1120;
+  --bg-paper: #1e293b;
+  --surface: #1e293b;
+  --surface-soft: #334155;
+  --surface-border: #334155;
+  
+  --text: #f8fafc;
+  --text-color: #f8fafc;
+  --text-soft: #cbd5e1;
+  --text-muted: #94a3b8;
+  
+  --primary: #60a5fa;
+  --primary-dark: #3b82f6;
+  --primary-light: rgba(59, 130, 246, 0.15);
+
+  --success: #34d399;
+  --success-bg: rgba(16, 185, 129, 0.1);
+  --danger: #f87171;
+  --danger-bg: rgba(239, 68, 68, 0.1);
+  --warning: #fbbf24;
+  --warning-bg: rgba(245, 158, 11, 0.1);
+
+  --border-color: #334155;
+  --scrollbar-bg: #0f172a;
+  --scrollbar-thumb: #475569;
+
+  --shadow-sm: 0 1px 2px rgba(0,0,0,0.5);
+  --shadow-md: 0 4px 6px -1px rgba(0,0,0,0.4), 0 2px 4px -1px rgba(0,0,0,0.3);
+  --shadow-lg: 0 10px 25px -3px rgba(0,0,0,0.5), 0 4px 10px -2px rgba(0,0,0,0.4);
+  --shadow-glow: 0 0 20px rgba(96, 165, 250, 0.15);
+  
+  /* Admin Glassmorphism Dark Variables */
+  --stat-bg-from: rgba(30, 41, 59, 0.8);
+  --stat-bg-to: rgba(30, 41, 59, 0.3);
+  --stat-border: rgba(255, 255, 255, 0.05);
+  --stat-warn-from: rgba(113, 63, 18, 0.6);
+  --stat-warn-to: rgba(113, 63, 18, 0.3);
+  --stat-warn-border: rgba(234, 179, 8, 0.2);
+  
+  /* Chips Dark */
+  --chip-appr-bg: rgba(5, 150, 105, 0.1); --chip-appr-c: #34d399; --chip-appr-bc: rgba(5, 150, 105, 0.2);
+  --chip-pend-bg: rgba(217, 119, 6, 0.1); --chip-pend-c: #fbbf24; --chip-pend-bc: rgba(217, 119, 6, 0.2);
+  --chip-res-bg: rgba(71, 85, 105, 0.2);  --chip-res-c: #94a3b8;  --chip-res-bc: rgba(71, 85, 105, 0.3);
+  --chip-act-bg: rgba(37, 99, 235, 0.1);  --chip-act-c: #60a5fa;  --chip-act-bc: rgba(37, 99, 235, 0.2);
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  font-family: var(--font-sans);
+  background-color: var(--bg-color);
+  color: var(--text-color);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+#root {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--scrollbar-bg);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--scrollbar-thumb);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--text-muted);
+}
